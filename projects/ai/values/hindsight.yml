@@ -19,7 +19,7 @@ controllers:
           # LLM
           HINDSIGHT_API_LLM_PROVIDER: openai
           HINDSIGHT_API_LLM_MODEL: default-fast
-          HINDSIGHT_API_LLM_REASONING_EFFORT: off
+          HINDSIGHT_API_LLM_REASONING_EFFORT: "off"
           HINDSIGHT_API_LLM_API_KEY: none
           HINDSIGHT_API_LLM_BASE_URL: http://localai-local-ai.ai.svc.cluster.local:80/v1
           HINDSIGHT_API_LLM_MAX_CONCURRENT: 1
