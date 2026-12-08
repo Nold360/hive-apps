@@ -34,7 +34,7 @@ controllers:
           HINDSIGHT_API_ENABLE_BANK_LLM_HEALTH: true
 
           HINDSIGHT_RECALL_BUDGET: low
-          HINDSIGHT_RECALL_MAX_TOKENS: 1024
+          HINDSIGHT_RECALL_MAX_TOKENS: 4000
           
           # Embeddings
           HINDSIGHT_API_EMBEDDINGS_PROVIDER: openai
