@@ -113,6 +113,7 @@ configMaps:
         memory_pools off
         cache_mem 0 MB
         cache deny all
+        max_filedescriptors 65535
 
 
 service:
