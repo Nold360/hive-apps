@@ -36,18 +36,9 @@ controllers:
     containers:
       main:
         image:
-          repository: ubuntu/squid
-          tag: "7.2-26.04"
-          pullPolicy: IfNotPresent
-
-        command:
-          - /bin/sh
-          - -c
-          - 'rm -f /run/squid.pid; exec /usr/local/bin/entrypoint.sh "$@"'
-        args:
-          - -f
-          - /etc/squid/squid.conf
-          - -NY
+          repository: lib42/squid
+          tag: "latest"
+          pullPolicy: Always
 
         securityContext:
           runAsNonRoot: true
@@ -152,9 +143,3 @@ persistence:
     type: emptyDir
     globalMounts: 
       - path: /var/run
-
-  spool:
-    enabled: true
-    type: emptyDir
-    globalMounts:
-      - path: /var/spool/squid
