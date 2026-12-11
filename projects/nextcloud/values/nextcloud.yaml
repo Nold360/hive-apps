@@ -40,11 +40,18 @@ nextcloud:
       emptyDir: {}
     - name: nginx-run
       emptyDir: {}
+    - name: media-torrent
+      hostPath:
+        path: /data/media/torrent/complete
+        type: DirectoryOrCreate
   extraVolumeMounts:
     - mountPath: /var/cache/nginx
       name: nginx-cache
     - mountPath: /var/run
       name: nginx-run
+    - mountPath: /media/torrent
+      name: media-torrent
+      readOnly: true
 
   phpConfigs:
     memory_limit.conf: |
