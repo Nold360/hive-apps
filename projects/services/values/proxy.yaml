@@ -41,11 +41,13 @@ controllers:
           pullPolicy: IfNotPresent
 
         command:
-          - /usr/local/bin/entrypoint.sh
+          - /bin/sh
+          - -c
+          - 'rm -f /run/squid.pid; exec /usr/local/bin/entrypoint.sh "$@"'
         args:
           - -f
           - /etc/squid/squid.conf
-          - -NYC
+          - -NY
 
         securityContext:
           runAsNonRoot: true
