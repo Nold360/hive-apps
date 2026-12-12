@@ -40,7 +40,7 @@ controllers:
           HINDSIGHT_API_EMBEDDINGS_PROVIDER: openai
           HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL: text-embedding
           HINDSIGHT_API_EMBEDDINGS_OPENAI_BASE_URL: http://localai-local-ai.ai.svc.cluster.local:80/v1
-          HINDSIGHT_API_EMBEDDINGS_MAX_INPUT_TOKENS: 448
+          HINDSIGHT_API_EMBEDDINGS_MAX_INPUT_TOKENS: 384
           # Local provider (default)
           #HINDSIGHT_API_RERANKER_PROVIDER: local
           HINDSIGHT_API_RERANKER_MAX_CANDIDATES: 100
