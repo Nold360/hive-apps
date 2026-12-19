@@ -173,7 +173,7 @@ gitea:
     proxy:
       PROXY_ENABLED: true
       PROXY_URL: "http://proxy-squid.proxy.svc.cluster.local:3128"
-      PROXY_HOSTS: "github.com"
+      PROXY_HOSTS: "github.com,seed.pipapo.org"
     actions:
       DEFAULT_ACTIONS_URL: self
 
