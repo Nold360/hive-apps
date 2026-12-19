@@ -68,7 +68,7 @@ controllers:
       controlplane:
         image:
           repository: ghcr.io/vectorize-io/hindsight-control-plane
-          tag: 1.3.2
+          tag: 1.3.3
           pullPolicy: IfNotPresent
         env:
           TZ: Europe/Berlin
