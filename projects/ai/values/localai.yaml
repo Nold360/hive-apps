@@ -6,6 +6,8 @@ deployment:
     tag: v5.3.0-gpu-nvidia-cuda-13
   pullPolicy: Always
   runtimeClassName: nvidia
+  strategy:
+    type: Recreate
 
   env:
     threads: 16
