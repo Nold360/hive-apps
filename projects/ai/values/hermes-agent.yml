@@ -24,6 +24,9 @@ rbac:
       - apiGroups: [""]
         resources: ["secrets"]
         verbs: ["list", "watch"] # Kein "get" -> Inhalte bleiben geschützt!
+      - apiGroups: [""]
+        resources: ["pods"]
+        verbs: ["delete"]
     # Namespace-scoped: allows the agent to restart its own pod (delete in hermes-agent ns)
     hermes-pod-restart:
       enabled: true
