@@ -9,7 +9,7 @@ image:
   # -- image repository
   repository: ghcr.io/home-operations/prowlarr
   # @default -- chart.appVersion
-  tag: "3.2.0"
+  tag: "3.2.1"
   # -- image pull policy
   pullPolicy: IfNotPresent
 
