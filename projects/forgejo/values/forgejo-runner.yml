@@ -1,0 +1,150 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.0.1/charts/library/common/values.schema.json
+
+defaultPodOptions:
+  securityContext:
+    fsGroup: 1000
+    fsGroupChangePolicy: OnRootMismatch
+
+controllers:
+  runner:
+    containers:
+      runner:
+        image:
+          repository: data.forgejo.org/forgejo/runner
+          tag: 13.3.0
+        command:
+          - /usr/bin/dumb-init
+          - --
+        args:
+          - /bin/bash
+          - -c
+          - |
+            set -eu
+            : "${UUID:?UUID is not set - populate Vault path heqet/forgejo/forgejo-runner}"
+            : "${TOKEN:?TOKEN is not set - populate Vault path heqet/forgejo/forgejo-runner}"
+            i=0
+            until [ -S /var/run/docker/docker.sock ] || [ "$i" -ge 120 ]; do
+              i=$((i + 1))
+              sleep 1
+            done
+            if [ ! -S /var/run/docker/docker.sock ]; then
+              echo "ERROR: docker.sock did not appear within 120s" >&2
+              exit 1
+            fi
+            cat > /tmp/runner.yaml <<EOF
+            log:
+              level: info
+            runner:
+              file: /data/.runner
+              capacity: 1
+              labels:
+                - "ubuntu-latest:docker://docker.io/library/node:22-bookworm"
+                - "node:docker://docker.io/library/node:22-bookworm"
+              envs:
+                HTTP_PROXY: http://proxy-squid.proxy.svc.cluster.local:3128
+                HTTPS_PROXY: http://proxy-squid.proxy.svc.cluster.local:3128
+                NO_PROXY: localhost,127.0.0.1,::1,.svc,.cluster.local,10.42.0.0/16,10.43.0.0/16
+            container:
+              valid_volumes: []
+              privileged: false
+              docker_host: unix:///var/run/docker/docker.sock
+              workdir_parent: /data/work
+            cache:
+              enabled: false
+            server:
+              connections:
+                forgejo:
+                  url: http://forgejo-http.forgejo.svc.cluster.local:3000/
+                  uuid: ${UUID}
+                  token: ${TOKEN}
+            EOF
+            exec /bin/forgejo-runner daemon --config /tmp/runner.yaml
+        env:
+          HTTP_PROXY: http://proxy-squid.proxy.svc.cluster.local:3128
+          HTTPS_PROXY: http://proxy-squid.proxy.svc.cluster.local:3128
+          NO_PROXY: localhost,127.0.0.1,::1,.svc,.cluster.local,10.42.0.0/16,10.43.0.0/16
+        envFrom:
+          - secretRef:
+              name: forgejo-runner
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsUser: 1000
+          runAsGroup: 1000
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            memory: 1Gi
+      dind:
+        image:
+          repository: docker.io/library/docker
+          tag: 29.10.2-dind
+        args:
+          - /bin/sh
+          - -c
+          - |
+            rm -f /var/run/docker/docker.sock
+            umask 0002
+            chmod g+s /var/run/docker
+            exec dockerd -H unix:///var/run/docker/docker.sock
+        env:
+          DOCKER_TLS_CERTDIR: ""
+          HTTP_PROXY: http://proxy-squid.proxy.svc.cluster.local:3128
+          HTTPS_PROXY: http://proxy-squid.proxy.svc.cluster.local:3128
+          NO_PROXY: localhost,127.0.0.1,::1,.svc,.cluster.local,10.42.0.0/16,10.43.0.0/16
+        probes:
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              exec:
+                command:
+                  - docker
+                  - -H
+                  - unix:///var/run/docker/docker.sock
+                  - ping
+              initialDelaySeconds: 30
+              periodSeconds: 60
+              timeoutSeconds: 10
+              failureThreshold: 5
+        securityContext:
+          privileged: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: "4"
+            memory: 8Gi
+
+persistence:
+  data:
+    type: emptyDir
+    sizeLimit: 5Gi
+    advancedMounts:
+      runner:
+        runner:
+          - path: /data
+        dind:
+          - path: /data
+  docker-sock:
+    type: emptyDir
+    advancedMounts:
+      runner:
+        runner:
+          - path: /var/run/docker
+        dind:
+          - path: /var/run/docker
+  docker-lib:
+    type: emptyDir
+    sizeLimit: 10Gi
+    advancedMounts:
+      runner:
+        dind:
+          - path: /var/lib/docker

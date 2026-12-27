@@ -35,3 +35,13 @@ apps:
     kind: Deployment
     jsonPointers:
     - /spec/replicas
+
+- name: forgejo-runner
+  repo: bjw-s
+  chart: app-template
+  targetRevision: 5.0.1
+  secrets:
+  - name: forgejo-runner
+    keys:
+    - UUID
+    - TOKEN
