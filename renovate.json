@@ -192,8 +192,7 @@
       "matchUpdateTypes": [
         "minor",
         "patch"
-      ],
-      "matchPackageNames": []
+      ]
     }
   ]
 }
