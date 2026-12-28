@@ -9,8 +9,10 @@ additionalArguments:
 service:
   annotations:
     metallb.universe.tf/address-pool: internal
-  externalIPs:
-    - 192.168.1.11
+  spec:
+    type: LoadBalancer
+    externalIPs:
+      - 192.168.1.11
 
 ingressClass:
   enabled: true
@@ -21,9 +23,8 @@ providers:
   kubernetesIngress:
     ingressClass: "ingress-internal"
 
-logs:
-  general:
-    level: DEBUG
+log:
+  level: DEBUG
 
 # ports:
 #   web:

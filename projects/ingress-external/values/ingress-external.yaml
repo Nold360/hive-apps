@@ -99,24 +99,23 @@ persistence:
 
 service:
   enabled: true
-  type: LoadBalancer
+  spec:
+    type: LoadBalancer
+    externalIPs:
+      - 192.168.1.12
   annotations:
     metallb.universe.tf/address-pool: external
-  externalIPs:
-  - 192.168.1.12
 
 metrics:
-  enabled: true
+  addInternals: true
   prometheus:
     addRoutersLabels: true
-    addInternals: true
 
-logs:
-  general:
-    level: INFO
-  access:
-    enabled: true
-    format: json
-    fields:
-      headers:
-        defaultmode: keep
+log:
+  level: INFO
+accessLog:
+  enabled: true
+  format: json
+  fields:
+    headers:
+      defaultMode: keep
