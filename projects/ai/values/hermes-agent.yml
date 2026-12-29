@@ -75,7 +75,7 @@ controllers:
       hermes-agent:
         image: &image
           repository: docker.io/nousresearch/hermes-agent
-          tag: v1.1.1
+          tag: v1.1.2
           pullPolicy: IfNotPresent
         command: /opt/hermes/bin/hermes 
         args: ["gateway", "run", "-vv"]
